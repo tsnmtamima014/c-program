@@ -1,0 +1,42 @@
+#include <stdio.h>
+#define MAX_SIZE 10
+int main() {
+    int matrix[MAX_SIZE][MAX_SIZE];
+    int rows, cols, i, j, temp;
+ printf("Enter the number of rows (max %d): ", MAX_SIZE);
+    scanf("%d", &rows);
+    printf("Enter the number of columns (max %d): ", MAX_SIZE);
+    scanf("%d", &cols);
+ if (rows <= 0 || cols <= 1 || rows > MAX_SIZE || cols > MAX_SIZE) {
+        printf("Invalid dimensions. Must have at least 2 columns to swap. Exiting.\n");
+        return 1;
+    }
+    printf("\nEnter the elements of the %dx%d matrix:\n", rows, cols);
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("Enter element [%d][%d]: ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    printf("\n--- Original Matrix ---\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+    for (i = 0; i < rows; i++) {
+        temp = matrix[i][0];
+        matrix[i][0] = matrix[i][cols - 1];
+        matrix[i][cols - 1] = temp;
+    }
+    printf("\n--- Matrix After Interchanging First and Last Columns ---\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
